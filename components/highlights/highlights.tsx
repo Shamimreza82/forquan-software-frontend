@@ -70,6 +70,7 @@ export const HighlightsTestimonialItem: React.FC<
         opacity="1"
         position="absolute"
         inset="0px"
+        color="black"
         pointerEvents="none"
         zIndex="0"
         _dark={{ opacity: 0.5, filter: 'blur(50px)' }}
@@ -77,7 +78,7 @@ export const HighlightsTestimonialItem: React.FC<
       <Testimonial
         name={name}
         description={
-          <Box as="span" color="whiteAlpha.700">
+          <Box as="span" color="black">
             {description}
           </Box>
         }
@@ -85,7 +86,7 @@ export const HighlightsTestimonialItem: React.FC<
         border="0"
         bg="transparent"
         boxShadow="none"
-        color="white"
+        color="black"
         position="relative"
       >
         {children}

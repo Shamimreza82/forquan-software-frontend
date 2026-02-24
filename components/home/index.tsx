@@ -1,34 +1,29 @@
 'use client'
 
 import {
-    Box,
-    ButtonGroup,
-    Container,
-    Flex,
-    Heading,
-    IconButton,
-    Stack,
-    Tag,
-    Text,
-    VStack,
-    Wrap,
-    useClipboard,
+  Box,
+  ButtonGroup,
+  Container,
+  Heading,
+  Stack,
+  Tag,
+  Text,
+  VStack,
+  Wrap,
 } from '@chakra-ui/react'
+import { keyframes } from '@emotion/react'
 import { Br } from '@saas-ui/react'
 import type { NextPage } from 'next'
-import Image from 'next/image'
 import {
-    FiBox,
-    FiCheck,
-    FiCode,
-    FiCopy,
-    FiGrid,
-    FiLock,
-    FiSearch,
-    FiSliders,
-    FiTrendingUp,
-    FiUsers,
-    FiZap,
+  FiBox,
+  FiCode,
+  FiGrid,
+  FiLock,
+  FiSearch,
+  FiSliders,
+  FiTrendingUp,
+  FiUsers,
+  FiZap,
 } from 'react-icons/fi'
 
 import * as React from 'react'
@@ -39,19 +34,26 @@ import { Features } from '#components/features'
 import { BackgroundGradient } from '#components/gradients/background-gradient'
 import { Hero } from '#components/hero'
 import {
-    Highlights,
-    HighlightsItem,
-    HighlightsTestimonialItem,
+  Highlights,
+  HighlightsItem,
+  HighlightsTestimonialItem,
 } from '#components/highlights'
-import { FallInPlace } from '#components/motion/fall-in-place'
 import { Pricing } from '#components/pricing/pricing'
 import { Testimonial, Testimonials } from '#components/testimonials'
 import { Em } from '#components/typography'
 import { WhyChooseUs } from '#components/why-choose-us'
 import faq from '#data/faq'
-import pricing from '#data/pricing'
 import testimonials from '#data/testimonials'
 
+const fadeInUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }`
 const Home: NextPage = () => {
   return (
     <Box>
@@ -76,51 +78,79 @@ const HeroSection: React.FC = () => {
             justifyContent="flex-start"
             px="0"
             title={
-              <FallInPlace>
-                Forquan Software
+              <Box animation={`${fadeInUp} 0.6s ease-out forwards`}>
+                Forquan Software is
                 <Br /> Building & Scaling SaaS
-              </FallInPlace>
+              </Box>
             }
             description={
-              <FallInPlace delay={0.4} fontWeight="medium">
+              <Box
+                animation={`${fadeInUp} 0.6s ease-out forwards`}
+                sx={{
+                  animationDelay: '0.4s',
+                  animation: `${fadeInUp} 0.6s ease-out forwards`,
+                  animationFillMode: 'forwards',
+                }}
+                fontWeight="medium"
+                opacity={0}
+              >
                 We help startups and enterprises{' '}
                 <Em>design, develop, and scale</Em> SaaS products with modern
                 web and mobile technologies and best practices.
-              </FallInPlace>
+              </Box>
             }
           >
-            <FallInPlace delay={0.8}>
-              <ButtonGroup spacing={4} alignItems="center">
-                <ButtonLink colorScheme="primary" size="lg" href="/signup">
-                  Contact Us
+            <Box
+              animation={`${fadeInUp} 0.6s ease-out forwards`}
+              sx={{
+                animationDelay: '0.8s',
+                animation: `${fadeInUp} 0.6s ease-out forwards`,
+                animationFillMode: 'forwards',
+              }}
+              opacity={0}
+            >
+              <ButtonGroup spacing={4} alignItems="center" marginTop={5}>
+                <ButtonLink
+                  colorScheme="primary"
+                  size="lg"
+                  href="https://cal.com/yourusername" // ✅ replace with your Cal.com booking link
+                  // opens in a new tab
+                  rel="noopener noreferrer"
+                >
+                  Schedule a Free Consultation
                 </ButtonLink>
                 <ButtonLink size="lg" href="/portfolio" variant="outline">
-                  Our Work
+                  Our Works
                 </ButtonLink>
               </ButtonGroup>
-            </FallInPlace>
+            </Box>
           </Hero>
+
+          {/* Video Section */}
           <Box
-            height="600px"
-            position="absolute"
-            display={{ base: 'none', lg: 'block' }}
-            left={{ lg: '60%', xl: '55%' }}
-            width="80vw"
-            maxW="1100px"
-            margin="0 auto"
+            flex="1"
+            position="relative"
+            overflow="hidden"
+            borderRadius="xl"
+            boxShadow="lg"
+            opacity={0}
+            sx={{
+              animation: `${fadeInUp} 0.6s ease-out forwards`,
+              animationDelay: '0.1s',
+              animationFillMode: 'forwards',
+            }}
           >
-            <FallInPlace delay={1}>
-              <Box overflow="hidden" height="100%">
-                <Image
-                  src="/static/screenshots/list.png"
-                  width={1200}
-                  height={762}
-                  alt="Screenshot of a ListPage in Saas UI Pro"
-                  quality="75"
-                  priority
-                />
-              </Box>
-            </FallInPlace>
+            <video
+              src="/static/videos/company-demo.mp4"
+              loop
+              playsInline
+              controls
+              style={{
+                width: '100%',
+                height: 'auto', // ✅ maintain aspect ratio
+                display: 'block',
+              }}
+            />
           </Box>
         </Stack>
       </Container>
@@ -128,103 +158,85 @@ const HeroSection: React.FC = () => {
     </Box>
   )
 }
-
 const HighlightsSection = () => {
-  const { value, onCopy, hasCopied } = useClipboard('yarn add @saas-ui/react')
   return (
     <Highlights>
-      <HighlightsItem colSpan={[1, null, 2]} title="Core components">
-        <VStack alignItems="flex-start" spacing="8">
+      {/* Core Services */}
+      <HighlightsItem colSpan={[1, null, 2]} title="What We Do">
+        <VStack alignItems="flex-start" spacing="6">
           <Text color="muted" fontSize="xl">
-            Get started for free with <Em>30+ open source components</Em>.
-            Including authentication screens with Clerk, Supabase and Magic.
-            Fully functional forms with React Hook Form. Data tables with React
-            Table.
+            At <Em>Forquan Software</Em>, we help startups and enterprises build
+            modern SaaS products from the ground up. Our services include:
           </Text>
-          <Flex
-            rounded="full"
-            borderWidth="1px"
-            flexDirection="row"
-            alignItems="center"
-            py="1"
-            ps="8"
-            pe="2"
-            bg="primary.900"
-            _dark={{ bg: 'gray.900' }}
-          >
-            <Box>
-              <Text color="yellow.400" display="inline">
-                yarn add
-              </Text>{' '}
-              <Text color="cyan.300" display="inline">
-                @saas-ui/react
-              </Text>
-            </Box>
-            <IconButton
-              icon={hasCopied ? <FiCheck /> : <FiCopy />}
-              aria-label="Copy install command"
-              onClick={onCopy}
-              variant="ghost"
-              ms="4"
-              isRound
-              color="white"
-            />
-          </Flex>
+          <Wrap spacing="4" mt="2">
+            {[
+              'Web App Development',
+              'Mobile App Development',
+              'UI/UX Design',
+              'SaaS Scaling & Optimization',
+            ].map((service) => (
+              <Tag key={service} colorScheme="orange" rounded="full" px="3">
+                {service}
+              </Tag>
+            ))}
+          </Wrap>
         </VStack>
       </HighlightsItem>
-      <HighlightsItem title="Solid foundations">
+
+      {/* Why Choose Us */}
+      <HighlightsItem title="Why Choose Us">
         <Text color="muted" fontSize="lg">
-          We don&apos;t like to re-invent the wheel, neither should you. We
-          selected the most productive and established tools in the scene and
-          build Saas UI on top of it.
+          We combine expertise, modern technologies, and best practices to
+          deliver products that are scalable, reliable, and beautiful. With
+          Forquan Software, you save time, reduce risks, and accelerate your
+          product’s launch.
         </Text>
       </HighlightsItem>
+
+      {/* Testimonial */}
       <HighlightsTestimonialItem
-        name="Renata Alink"
-        description="Founder"
+        name="Sarah Thompson"
+        description="CTO, Tech Innovators Inc."
         avatar="/static/images/avatar.jpg"
-        gradient={['pink.200', 'purple.500']}
+        gradient={['blue.200', 'teal.500']}
       >
-        “Saas UI helped us set up a beautiful modern UI in no time. It saved us
-        hundreds of hours in development time and allowed us to focus on
-        business logic for our specific use-case from the start.”
+        “Working with Forquan Software transformed our ideas into a polished
+        SaaS product in record time. Their team’s expertise in both web and
+        mobile technologies allowed us to focus on our business while they
+        handled the heavy lifting.”
       </HighlightsTestimonialItem>
+
+      {/* Key Advantages */}
       <HighlightsItem
         colSpan={[1, null, 2]}
-        title="Start your next idea two steps ahead"
+        title="How We Make Your Product Stand Out"
       >
         <Text color="muted" fontSize="lg">
-          We took care of all your basic frontend needs, so you can start
-          building functionality that makes your product unique.
+          We take care of the foundation so you can focus on building features
+          that make your SaaS product unique.
         </Text>
-        <Wrap mt="8">
+        <Wrap mt="6">
           {[
-            'authentication',
-            'navigation',
-            'crud',
-            'settings',
-            'multi-tenancy',
-            'layouts',
-            'billing',
-            'a11y testing',
-            'server-side rendering',
-            'documentation',
-            'onboarding',
-            'storybooks',
-            'theming',
-            'upselling',
-            'unit testing',
-            'feature flags',
-            'responsiveness',
-          ].map((value) => (
+            'Custom Web Apps',
+            'Cross-Platform Mobile Apps',
+            'Scalable Architecture',
+            'API Integration',
+            'Responsive Design',
+            'Cloud Deployment',
+            'Performance Optimization',
+            'Security & Compliance',
+            'Analytics & Reporting',
+            'User Onboarding',
+            'Theming & Branding',
+          ].map((item) => (
             <Tag
-              key={value}
+              key={item}
               variant="subtle"
-              colorScheme="purple"
+              colorScheme="teal"
               rounded="full"
               px="3"
             >
-              {value}
+              {item}
             </Tag>
           ))}
         </Wrap>
@@ -355,14 +367,83 @@ const TestimonialsSection = () => {
   )
 }
 const PricingSection = () => {
+  const calUrl = 'https://cal.com/yourusername' // Replace with your actual Cal.com URL
+
   return (
-    <Pricing {...pricing}>
+    <Pricing
+      title="Our Services"
+      description="Choose a plan that fits your business needs. Start for free by booking a consultation with our team."
+      plans={[
+        {
+          id: 'starter',
+          title: 'Starter',
+          description:
+            'Perfect for small teams or startups looking to get their first SaaS product off the ground.',
+          price: 'Talk to Us for Free',
+          features: [
+            { title: 'Initial consultation and planning' },
+            { title: 'UI/UX review and recommendations' },
+            { title: 'Web app prototype' },
+            { title: 'Mobile app prototype' },
+          ],
+          action: {
+            href: calUrl,
+            label: 'Book Your Free Consultation',
+            // target: '_blank',
+            rel: 'noopener noreferrer',
+          },
+          isRecommended: true,
+        },
+        {
+          id: 'growth',
+          title: 'Growth',
+          description:
+            'For growing teams and products that need scalability, integrations, and advanced features.',
+          price: 'Talk to Us for Free',
+          features: [
+            { title: 'Everything in Starter' },
+            { title: 'Custom SaaS architecture design' },
+            { title: 'API and third-party integrations' },
+            { title: 'Scalable cloud deployment' },
+            { title: 'Ongoing support and optimization' },
+          ],
+          action: {
+            href: calUrl,
+            label: 'Book Your Free Consultation',
+            // target: '_blank',
+            rel: 'noopener noreferrer',
+          },
+        },
+        {
+          id: 'enterprise',
+          title: 'Enterprise',
+          description:
+            'Tailored solutions for large businesses or complex SaaS products requiring full-scale support.',
+          price: 'Talk to Us for Free',
+          features: [
+            { title: 'Everything in Growth' },
+            { title: 'Dedicated account manager' },
+            { title: 'Custom features and integrations' },
+            { title: 'Priority support' },
+            { title: 'Team training and onboarding' },
+          ],
+          action: {
+            href: calUrl,
+            label: 'Book Your Free Consultation',
+            // target: '_blank',
+            rel: 'noopener noreferrer',
+          },
+        },
+      ]}
+    >
       <Text p="8" textAlign="center" color="muted">
-        VAT may be applicable depending on your location.
+        All consultations are free. No obligation. Let’s talk about building
+        your SaaS product.
       </Text>
     </Pricing>
   )
 }
+
 const FaqSection = () => {
   return <Faq {...faq} />
 }

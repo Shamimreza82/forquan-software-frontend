@@ -1,30 +1,66 @@
-import * as React from 'react'
-
 const faq = {
-  title: 'Frequently asked questions',
-  // description: '',
+  title: 'Frequently Asked Questions',
   items: [
     {
-      q: 'How many products can I use Saas UI Pro for?',
+      q: 'What kind of SaaS products can Forquan Software help me build?',
       a: (
         <>
-          The single license can be used for one commercial application or SaaS
-          product and unlimited internal tools. You can buy as many licenses as
-          you need. <br /> The unlimited license does not have any restrictions.
+          We specialize in building **web and mobile SaaS products** for
+          startups and enterprises. Whether it’s a **dashboard, marketplace,
+          CRM, or custom tool**, we can help you design, develop, and scale it
+          efficiently.
         </>
       ),
     },
     {
-      q: 'Can I use Saas UI Pro for client work?',
-      a: "Yes, that's totally up to you, as long as it fits the license you purchase.",
+      q: 'Do I need a technical team to work with Forquan Software?',
+      a: (
+        <>
+          Not necessarily. Our team can handle the full stack, from **UI/UX
+          design** to **backend development** and deployment. We collaborate
+          closely with your team to ensure your vision is realized.
+        </>
+      ),
     },
     {
-      q: 'Can I use Saas UI Pro for Open Source projects?',
-      a: 'No currently not. A large part of Saas UI is already released under MIT license. We try to give back to the community as much as possible.',
+      q: 'Can I book a consultation to discuss my idea?',
+      a: (
+        <>
+          Absolutely! You can schedule a free consultation via our booking link.
+          We’ll discuss your requirements, outline a roadmap, and give you a
+          realistic timeline.
+        </>
+      ),
     },
     {
-      q: 'Does Saas UI include Figma, Sketch or other design files?',
-      a: 'No, Saas UI does not include any design assets. Maintaining design resources costs a lot of extra effort. We believe small teams can move much faster by designing directly in code, with help of Storybooks.',
+      q: 'Do you provide post-launch support and maintenance?',
+      a: (
+        <>
+          Yes, we offer **ongoing support, updates, and optimization** to ensure
+          your SaaS product runs smoothly and scales as your user base grows.
+        </>
+      ),
+    },
+    {
+      q: 'How long does it take to build a SaaS product?',
+      a: (
+        <>
+          The timeline depends on the **complexity and scope** of your product.
+          Small MVPs can take a few weeks, while more complex enterprise SaaS
+          solutions may take several months. We provide detailed timelines after
+          consultation.
+        </>
+      ),
+    },
+    {
+      q: 'Can Forquan Software help with UI/UX design?',
+      a: (
+        <>
+          Absolutely! We provide **modern, responsive UI/UX design** that
+          ensures a seamless experience for your users, whether on web or mobile
+          platforms.
+        </>
+      ),
     },
   ],
 }

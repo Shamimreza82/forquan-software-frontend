@@ -1,13 +1,15 @@
 import { Link } from '@saas-ui/react'
-import { FaGithub, FaTwitter } from 'react-icons/fa'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { FiCheck } from 'react-icons/fi'
+
 import { Logo } from './logo'
 
 const siteConfig = {
   logo: Logo,
   seo: {
-    title: 'Saas UI',
-    description: 'The React component library for startups',
+    title: 'Forquan Software',
+    description:
+      'Forquan Software helps startups and enterprises build and scale modern SaaS products.',
   },
   termsUrl: '#',
   privacyUrl: '#',
@@ -39,21 +41,21 @@ const siteConfig = {
   footer: {
     copyright: (
       <>
-        Built by{' '}
-        <Link href="https://twitter.com/Pagebakers">Eelco Wiersma</Link>
+        Own by
+        <Link href="https://shamim.fitraat.com/">Md Shamim Reza</Link>
       </>
     ),
     links: [
       {
-        href: 'mailto:hello@saas-ui.dev',
+        href: 'mailto:mohammadshamimreza23393@gmail.com',
         label: 'Contact',
       },
       {
-        href: 'https://twitter.com/saas_js',
-        label: <FaTwitter size="14" />,
+        href: 'https://www.linkedin.com/in/mohammad-shamim-reza-93266b243/',
+        label: <FaLinkedin size="14" />,
       },
       {
-        href: 'https://github.com/saas-js/saas-ui',
+        href: 'https://github.com/mohammadShamimReza',
         label: <FaGithub size="14" />,
       },
     ],
