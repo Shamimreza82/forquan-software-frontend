@@ -1,11 +1,7 @@
-import { Link } from '@saas-ui/react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { FiCheck } from 'react-icons/fi';
+import { FaLinkedin } from 'react-icons/fa'
+import { FiCheck } from 'react-icons/fi'
 
-
-
-import { Logo } from './logo';
-
+import { Logo } from './logo'
 
 const siteConfig = {
   logo: Logo,
@@ -44,8 +40,14 @@ const siteConfig = {
   footer: {
     copyright: (
       <>
-        Own by
-        <Link href="https://shamim.fitraat.com/">Md Shamim Reza</Link>
+        © {new Date().getFullYear()} Forquan Software — Built & owned by{' '}
+        <a
+          href="https://shamim.fitraat.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Md Shamim Reza
+        </a>
       </>
     ),
     links: [
@@ -57,10 +59,10 @@ const siteConfig = {
         href: 'https://www.linkedin.com/in/mohammad-shamim-reza-93266b243/',
         label: <FaLinkedin size="14" />,
       },
-      {
-        href: 'https://github.com/mohammadShamimReza',
-        label: <FaGithub size="14" />,
-      },
+      // {
+      //   href: 'https://github.com/mohammadShamimReza',
+      //   label: <FaGithub size="14" />,
+      // },
     ],
   },
   signup: {
