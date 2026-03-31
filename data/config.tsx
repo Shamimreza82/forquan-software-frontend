@@ -15,10 +15,10 @@ const siteConfig = {
   privacyUrl: '#',
   header: {
     links: [
-      {
-        id: 'features',
-        label: 'Features',
-      },
+      // {
+      //   id: 'features',
+      //   label: 'Features',
+      // },
       {
         id: 'pricing',
         label: 'Pricing',
@@ -27,15 +27,15 @@ const siteConfig = {
         id: 'faq',
         label: 'FAQ',
       },
-      {
-        label: 'Login',
-        href: '/login',
-      },
-      {
-        label: 'Sign Up',
-        href: '/signup',
-        variant: 'primary',
-      },
+      // {
+      //   label: 'Login',
+      //   href: '/login',
+      // },
+      // {
+      //   label: 'Sign Up',
+      //   href: '/signup',
+      //   variant: 'primary',
+      // },
     ],
   },
   footer: {
