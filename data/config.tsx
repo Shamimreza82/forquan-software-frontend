@@ -1,8 +1,11 @@
-import { Link } from '@saas-ui/react'
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { FiCheck } from 'react-icons/fi'
+import { Link } from '@saas-ui/react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FiCheck } from 'react-icons/fi';
 
-import { Logo } from './logo'
+
+
+import { Logo } from './logo';
+
 
 const siteConfig = {
   logo: Logo,
@@ -61,7 +64,7 @@ const siteConfig = {
     ],
   },
   signup: {
-    title: 'Start building with Saas UI',
+    title: 'Start building with Forquan Software',
     features: [
       {
         icon: FiCheck,
