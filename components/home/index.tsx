@@ -113,11 +113,11 @@ const HeroSection: React.FC = () => {
                 <ButtonLink
                   colorScheme="primary"
                   size="lg"
-                  href="https://cal.com/yourusername" // ✅ replace with your Cal.com booking link
+                  href="tel:01719317307" // ✅ replace with your phone number
                   // opens in a new tab
                   rel="noopener noreferrer"
                 >
-                  Schedule a Free Consultation
+                  Call on: 01719317307
                 </ButtonLink>
                 <ButtonLink size="lg" href="/portfolio" variant="outline">
                   Our Works
