@@ -84,13 +84,12 @@ const servicesFeatures = [
 const Services: React.FC = () => {
   return (
     <div>
-      <HeroSection />
       <Features
         id="services"
         title={
-          <h2 className="font-heading font-bold leading-short text-2xl lg:text-4xl text-left">
+          <span className="font-heading font-bold leading-short text-2xl lg:text-4xl text-left">
             What We Deliver<br /> End-to-End SaaS Solutions
-          </h2>
+          </span>
         }
         description={
           <>
@@ -108,25 +107,5 @@ const Services: React.FC = () => {
   )
 }
 
-const HeroSection: React.FC = () => {
-  return (
-    <div className="relative overflow-hidden min-h-[50vh]">
-      <BackgroundGradient />
-      <div className="mx-auto w-full max-w-container-xl pt-36 lg:pt-48 pb-20 px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex flex-col items-center gap-6 text-center">
-            <span className="text-sm font-semibold text-primary-500 uppercase tracking-wider">
-              Our Service
-            </span>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  )
-}
 
 export default Services

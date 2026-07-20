@@ -4,6 +4,7 @@ import { ReactNode } from 'react'
 
 import { Footer } from './footer'
 import { Header } from './header'
+import { WhatsAppButton } from '../ui/whatsapp-button'
 
 interface LayoutProps {
   children: ReactNode
@@ -25,6 +26,7 @@ export const MarketingLayout: React.FC<LayoutProps> = (props) => {
         {children}
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }

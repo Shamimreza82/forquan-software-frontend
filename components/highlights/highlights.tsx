@@ -14,7 +14,7 @@ export const HighlightsItem: React.FC<HighlightBoxProps> = (props) => {
   const { children, title, className, ...rest } = props
   return (
     <div
-      className="bg-white rounded-lg p-8 flex-1 flex items-start overflow-hidden relative"
+      className="bg-white rounded-lg p-8 flex-1 flex flex-col items-start overflow-hidden relative"
       {...rest}
     >
       {title && (

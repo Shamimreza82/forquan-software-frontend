@@ -5,17 +5,11 @@ import type { NextPage } from 'next'
 
 const MotionDiv = motion.div as React.FC<any>
 
-import {
-  FiBox,
-  FiCode,
-  FiGrid,
-  FiLock,
-  FiSearch,
-  FiSliders,
-  FiTrendingUp,
-  FiUsers,
-  FiZap,
-} from 'react-icons/fi'
+import { FiBox, FiCode, FiGrid, FiLock, FiSearch, FiSliders, FiTrendingUp, FiUsers, FiZap } from 'react-icons/fi'
+import { Autoplay, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import 'swiper/css'
+import 'swiper/css/pagination'
 import * as React from 'react'
 
 import { ButtonLink } from '#components/button-link/button-link'
@@ -32,7 +26,8 @@ import {
 } from '#components/highlights'
 import { ProcessSection } from '#components/process'
 import { Stats } from '#components/stats'
-import { Testimonial, Testimonials } from '#components/testimonials'
+import { Section, SectionTitle } from '#components/section'
+import { Testimonial } from '#components/testimonials'
 import { Em } from '#components/typography'
 import { WhyChooseUs } from '#components/why-choose-us'
 import faq from '#data/faq'
@@ -298,31 +293,31 @@ const StatsSection = () => {
 }
 
 const TestimonialsSection = () => {
-  const columns = React.useMemo(() => {
-    return testimonials.items.reduce<Array<typeof testimonials.items>>(
-      (columns, t, i) => {
-        columns[i % 3].push(t)
-        return columns
-      },
-      [[], [], []],
-    )
-  }, [])
   return (
-    <Testimonials
-      title={testimonials.title}
-      columns={{ base: 1, lg: 3 }}
-      innerWidth="container.xl"
-    >
-      <>
-        {columns.map((column, i) => (
-          <div key={i} className="flex flex-col gap-8">
-            {column.map((t, i) => (
-              <Testimonial key={i} {...t} />
-            ))}
-          </div>
-        ))}
-      </>
-    </Testimonials>
+    <Section innerWidth="container.xl">
+      <SectionTitle title={testimonials.title} />
+      <div className="mt-12">
+        <Swiper
+          modules={[Autoplay, Pagination]}
+          spaceBetween={24}
+          slidesPerView={1}
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          loop
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+          className="pb-12"
+        >
+          {testimonials.items.map((t, i) => (
+            <SwiperSlide key={i} className="h-auto">
+              <Testimonial {...t} className="h-full" />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </Section>
   )
 }
 

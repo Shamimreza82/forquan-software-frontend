@@ -12,6 +12,7 @@ const siteConfig = {
   },
   termsUrl: '#',
   privacyUrl: '#',
+  whatsapp: { number: '8801719317307' },
   header: {
     links: [
       {
