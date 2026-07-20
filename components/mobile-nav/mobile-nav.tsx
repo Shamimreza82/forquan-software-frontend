@@ -1,61 +1,68 @@
-import {
-  Box,
-  CloseButton,
-  Flex,
-  HStack,
-  IconButton,
-  IconButtonProps,
-  LinkProps,
-  Stack,
-  useBreakpointValue,
-  useColorModeValue,
-  useUpdateEffect,
-} from '@chakra-ui/react'
-import { Link } from '@saas-ui/react'
-import useRouteChanged from 'hooks/use-route-changed'
-import { usePathname } from 'next/navigation'
-import { AiOutlineMenu } from 'react-icons/ai'
-import { RemoveScroll } from 'react-remove-scroll'
+'use client'
 
+import { AnimatePresence, motion } from 'framer-motion'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import * as React from 'react'
+import { AiOutlineMenu } from 'react-icons/ai'
 
 import { Logo } from '#components/layout/logo'
+import { useDisclosure, useUpdateEffect, useBreakpointValue } from '#components/ui'
+import useRouteChanged from 'hooks/use-route-changed'
 import siteConfig from '#data/config'
 
-interface NavLinkProps extends LinkProps {
+interface NavLinkProps {
   label: string
   href?: string
   isActive?: boolean
+  children: React.ReactNode
 }
 
 function NavLink({ href, children, isActive, ...rest }: NavLinkProps) {
   const pathname = usePathname()
-  const bgActiveHoverColor = useColorModeValue('gray.100', 'whiteAlpha.100')
 
   const [, group] = href?.split('/') || []
   isActive = isActive ?? pathname?.includes(group)
 
   return (
     <Link
-      href={href}
-      display="inline-flex"
-      flex="1"
-      minH="40px"
-      px="8"
-      py="3"
-      transition="0.2s all"
-      fontWeight={isActive ? 'semibold' : 'medium'}
-      borderColor={isActive ? 'purple.400' : undefined}
-      borderBottomWidth="1px"
-      color={isActive ? 'white' : undefined}
-      _hover={{
-        bg: isActive ? 'purple.500' : bgActiveHoverColor,
+      href={href || '#'}
+      className={`inline-flex flex-1 min-h-[40px] px-8 py-3 transition-all duration-200 font-medium border-b border-b-1 ${
+        isActive
+          ? 'font-semibold border-orange-400 text-white'
+          : 'font-medium border-transparent'
+      }`}
+      style={isActive ? { backgroundColor: '#f66135' } : { backgroundColor: 'transparent' }}
+      onMouseEnter={(e) => {
+        if (!isActive) e.currentTarget.style.backgroundColor = '#f3f4f6'
+      }}
+      onMouseLeave={(e) => {
+        if (!isActive) e.currentTarget.style.backgroundColor = 'transparent'
       }}
       {...rest}
     >
       {children}
     </Link>
   )
+}
+
+const MotionDiv = motion.div as React.FC<any>
+
+const backdropVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+}
+
+const drawerVariants = {
+  hidden: { x: '100%' },
+  visible: {
+    x: 0,
+    transition: { type: 'spring', damping: 25, stiffness: 250 },
+  },
+  exit: {
+    x: '100%',
+    transition: { type: 'spring', damping: 25, stiffness: 250 },
+  },
 }
 
 interface MobileNavContentProps {
@@ -66,16 +73,10 @@ interface MobileNavContentProps {
 export function MobileNavContent(props: MobileNavContentProps) {
   const { isOpen, onClose = () => {} } = props
   const closeBtnRef = React.useRef<HTMLButtonElement>(null)
-  const pathname = usePathname()
-  const bgColor = useColorModeValue('whiteAlpha.900', 'blackAlpha.900')
 
   useRouteChanged(onClose)
-  console.log({ isOpen })
-  /**
-   * Scenario: Menu is open on mobile, and user resizes to desktop/tablet viewport.
-   * Result: We'll close the menu
-   */
-  const showOnBreakpoint = useBreakpointValue({ base: true, lg: false })
+
+  const showOnBreakpoint = useBreakpointValue({ base: true, sm: true, md: true, lg: false, xl: false, '2xl': false })
 
   React.useEffect(() => {
     if (showOnBreakpoint == false) {
@@ -92,64 +93,79 @@ export function MobileNavContent(props: MobileNavContentProps) {
   }, [isOpen])
 
   return (
-    <>
+    <AnimatePresence>
       {isOpen && (
-        <RemoveScroll forwardProps>
-          <Flex
-            direction="column"
-            w="100%"
-            bg={bgColor}
-            h="100vh"
-            overflow="auto"
-            pos="absolute"
-            inset="0"
-            zIndex="modal"
-            pb="8"
-            backdropFilter="blur(5px)"
+        <>
+          <MotionDiv
+            style={{
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(0,0,0,0.6)',
+              zIndex: 1500,
+            }}
+            onClick={onClose}
+            variants={backdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+          />
+          <MotionDiv
+            style={{
+              position: 'fixed',
+              right: 0,
+              top: 0,
+              width: '100%',
+              maxWidth: '320px',
+              height: '100vh',
+              backgroundColor: '#ffffff',
+              zIndex: 1500,
+              overflow: 'auto',
+              paddingBottom: '2rem',
+            }}
+            variants={drawerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
           >
-            <Box>
-              <Flex justify="space-between" px="8" pt="4" pb="4">
-                <Logo />
-                <HStack spacing="5">
-                  <CloseButton ref={closeBtnRef} onClick={onClose} />
-                </HStack>
-              </Flex>
-              <Stack alignItems="stretch" spacing="0">
-                {siteConfig.header.links.map(
-                  ({  id, label, ...props }, i) => {
-                    return (
-                      <NavLink
-                        href={ `/#${id}`}
-                        key={i}
-                        {...(props as any)}
-                      >
-                        {label}
-                      </NavLink>
-                    )
-                  },
-                )}
-              </Stack>
-            </Box>
-          </Flex>
-        </RemoveScroll>
-      )}
-    </>
+            <div className="flex justify-between items-center px-8 pt-4 pb-4">
+              <Logo />
+              <button
+                ref={closeBtnRef}
+                onClick={onClose}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <div className="flex flex-col items-stretch gap-0">
+              {siteConfig.header.links.map(
+                (link: { label: string; href: string }, i: number) => (
+                  <NavLink href={link.href} key={i} label={link.label}>
+                    {link.label}
+                  </NavLink>
+                ),
+              )}
+            </div>
+            </MotionDiv>
+          </>
+        )}
+    </AnimatePresence>
   )
 }
 
 export const MobileNavButton = React.forwardRef(
-  (props: IconButtonProps, ref: React.Ref<any>) => {
+  (props: React.ButtonHTMLAttributes<HTMLButtonElement> & { 'aria-label'?: string }, ref: React.Ref<HTMLButtonElement>) => {
     return (
-      <IconButton
+      <button
         ref={ref}
-        display={{ base: 'flex', md: 'none' }}
-        fontSize="20px"
-        color={useColorModeValue('gray.800', 'inherit')}
-        variant="ghost"
-        icon={<AiOutlineMenu />}
+        className="flex md:hidden p-2 text-gray-800 hover:bg-gray-100 rounded-lg transition-colors text-xl"
         {...props}
-        aria-label="Open menu"
-      />
+      >
+        <AiOutlineMenu />
+      </button>
     )
   },
 )

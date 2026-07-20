@@ -14,27 +14,22 @@ const siteConfig = {
   privacyUrl: '#',
   header: {
     links: [
-      // {
-      //   id: 'features',
-      //   label: 'Features',
-      // },
       {
-        id: 'pricing',
-        label: 'Pricing',
+        label: 'Home',
+        href: '/',
       },
       {
-        id: 'faq',
-        label: 'FAQ',
+        label: 'About Us',
+        href: '/about',
       },
-      // {
-      //   label: 'Login',
-      //   href: '/login',
-      // },
-      // {
-      //   label: 'Sign Up',
-      //   href: '/signup',
-      //   variant: 'primary',
-      // },
+      {
+        label: 'Our Service',
+        href: '/services',
+      },
+      {
+        label: 'Contact',
+        href: '/contact',
+      },
     ],
   },
   footer: {

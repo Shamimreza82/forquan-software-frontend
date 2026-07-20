@@ -1,22 +1,13 @@
-import {
-  Avatar,
-  Card,
-  CardBody,
-  CardHeader,
-  CardProps,
-  Heading,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
-import { Link } from "@saas-ui/react";
-import { FaTwitter } from "react-icons/fa";
+import Link from 'next/link'
+import { FaTwitter } from 'react-icons/fa'
 
-export interface TestimonialProps extends CardProps {
-  name: string;
-  description: React.ReactNode;
-  avatar: string;
-  href?: string;
-  children?: React.ReactNode;
+export interface TestimonialProps {
+  name: string
+  description: React.ReactNode
+  avatar: string
+  href?: string
+  children?: React.ReactNode
+  className?: string
 }
 
 export const Testimonial = ({
@@ -25,28 +16,26 @@ export const Testimonial = ({
   avatar,
   href,
   children,
-  ...rest
+  className = '',
 }: TestimonialProps) => {
   return (
-    <Card position="relative" {...rest}>
-      <CardHeader display="flex" flexDirection="row" alignItems="center">
-        <Avatar name={name} src={avatar} size="sm" bg="transparent" />
-        <Stack spacing="1" ms="4">
-          <Heading size="sm">{name}</Heading>
-          <Text color="muted" size="xs">
-            {description}
-          </Text>
-        </Stack>
-      </CardHeader>
-      <CardBody>
+    <div className={`relative bg-white rounded-lg border border-gray-200 shadow-sm ${className}`.trim()}>
+      <div className="flex flex-row items-center p-4">
+        <img src={avatar} alt={name} className="w-8 h-8 rounded-full object-cover bg-transparent" />
+        <div className="ml-4 flex flex-col gap-1">
+          <h4 className="font-heading font-bold text-sm">{name}</h4>
+          <p className="text-gray-500 text-xs">{description}</p>
+        </div>
+      </div>
+      <div className="px-4 pb-4">
         {children}
 
         {href && (
-          <Link href={href} position="absolute" top="4" right="4">
+          <Link href={href} className="absolute top-4 right-4 text-gray-500 hover:text-primary-400 transition-colors">
             <FaTwitter />
           </Link>
         )}
-      </CardBody>
-    </Card>
-  );
-};
+      </div>
+    </div>
+  )
+}

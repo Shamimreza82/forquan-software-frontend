@@ -1,6 +1,4 @@
-import { Box, Flex, Heading, VisuallyHidden } from '@chakra-ui/react'
-import { Link } from '@saas-ui/react'
-
+import Link from 'next/link'
 import * as React from 'react'
 
 import siteConfig from '#data/config'
@@ -11,29 +9,14 @@ export interface LogoProps {
 }
 
 export const Logo = ({ href = '/', onClick }: LogoProps) => {
-  let logo
-  if (siteConfig.logo) {
-    logo = <Box as={siteConfig.logo} height="32px" mt="-4px" />
-  } else {
-    logo = (
-      <Heading as="h1" size="md">
-        {siteConfig.seo?.title}
-      </Heading>
-    )
-  }
+  const logoSite = siteConfig.logo as React.ElementType
 
   return (
-    <Flex h="8" flexShrink="0" alignItems="flex-start">
-      <Link
-        href={href}
-        display="flex"
-        p="1"
-        borderRadius="sm"
-        onClick={onClick}
-      >
-        {logo}
-        <VisuallyHidden>{siteConfig.seo?.title}</VisuallyHidden>
+    <div className="flex h-8 flex-shrink-0 items-start">
+      <Link href={href} className="flex p-1 rounded-sm" onClick={onClick}>
+        {React.createElement(logoSite, { height: '36px' })}
+        <span className="sr-only">{siteConfig.seo?.title}</span>
       </Link>
-    </Flex>
+    </div>
   )
 }

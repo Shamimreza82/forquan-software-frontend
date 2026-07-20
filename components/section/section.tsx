@@ -1,31 +1,29 @@
-import {
-  chakra,
-  useStyleConfig,
-  omitThemingProps,
-  Container,
-  ThemingProps,
-  StyleProps,
-  HTMLChakraProps,
-} from '@chakra-ui/react'
+import { cn } from '#components/ui/utils'
+import { Container } from '#components/ui'
 
-export interface SectionProps
-  extends HTMLChakraProps<'div'>,
-    ThemingProps<'Section'> {
-  children: React.ReactNode
-  innerWidth?: StyleProps['width']
+export interface SectionProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: 'subtle' | 'solid' | 'alternate'
+  innerWidth?: string
 }
 
-export const Section: React.FC<SectionProps> = (props) => {
-  const { children, innerWidth = 'container.lg', className, ...rest } = props
-  const styles = useStyleConfig('Section', rest)
+const variantClasses: Record<string, string> = {
+  subtle: '',
+  solid: 'bg-primary-400 text-white',
+  alternate: 'bg-gray-50',
+}
 
-  const ownProps = omitThemingProps(rest)
-
+export const Section: React.FC<SectionProps> = ({
+  children,
+  innerWidth = 'container.lg',
+  variant = 'subtle',
+  className,
+  ...rest
+}) => {
   return (
-    <chakra.div __css={styles} {...ownProps}>
-      <Container height="full" maxW={innerWidth}>
+    <div className={cn('py-28 px-4', variantClasses[variant], className)} {...rest}>
+      <Container maxW={innerWidth} className="h-full">
         {children}
       </Container>
-    </chakra.div>
+    </div>
   )
 }

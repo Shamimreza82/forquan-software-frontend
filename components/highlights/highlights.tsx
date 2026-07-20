@@ -1,45 +1,27 @@
-import {
-  Box,
-  Card,
-  CardProps,
-  Grid,
-  GridItem,
-  GridItemProps,
-  Heading,
-  useTheme,
-} from '@chakra-ui/react'
-import { transparentize } from '@chakra-ui/theme-tools'
-
 import { Section, SectionProps } from '#components/section'
 import { Testimonial, TestimonialProps } from '#components/testimonials'
 
-export interface HighlightBoxProps
-  extends GridItemProps,
-    Omit<CardProps, 'title'> {}
+export interface HighlightBoxProps {
+  title?: React.ReactNode
+  colSpan?: number | number[]
+  children?: React.ReactNode
+  className?: string
+  style?: React.CSSProperties
+  id?: string
+}
 
 export const HighlightsItem: React.FC<HighlightBoxProps> = (props) => {
-  const { children, title, ...rest } = props
+  const { children, title, className, ...rest } = props
   return (
-    <GridItem
-      as={Card}
-      borderRadius="md"
-      p="8"
-      flex="1 0"
-      alignItems="flex-start"
-      spacing="8"
-      overflow="hidden"
-      position="relative"
-      bg="white"
-      _dark={{ bg: 'gray.800' }}
+    <div
+      className="bg-white rounded-lg p-8 flex-1 flex items-start overflow-hidden relative"
       {...rest}
     >
       {title && (
-        <Heading fontSize="3xl" mb="8">
-          {title}
-        </Heading>
+        <h3 className="font-heading font-bold text-3xl mb-8">{title}</h3>
       )}
       {children}
-    </GridItem>
+    </div>
   )
 }
 
@@ -54,40 +36,26 @@ export const HighlightsTestimonialItem: React.FC<
     gradient = ['primary.500', 'secondary.500'],
     ...rest
   } = props
-  const theme = useTheme()
+
   return (
     <HighlightsItem
-      justifyContent="center"
-      _dark={{ borderColor: 'whiteAlpha.300' }}
-      p="4"
+      className="justify-center p-4 relative"
       {...rest}
     >
-      <Box
-        bgGradient={`linear(to-br, ${transparentize(
-          gradient[0],
-          0.8,
-        )(theme)}, ${transparentize(gradient[1], 0.8)(theme)})`}
-        opacity="1"
-        position="absolute"
-        inset="0px"
-        color="black"
-        pointerEvents="none"
-        zIndex="0"
-        _dark={{ opacity: 0.5, filter: 'blur(50px)' }}
+      <div
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          background: `linear-gradient(to bottom right, ${gradient[0]}, ${gradient[1]})`,
+          opacity: 0.8,
+        }}
       />
       <Testimonial
         name={name}
         description={
-          <Box as="span" color="black">
-            {description}
-          </Box>
+          <span className="text-black">{description}</span>
         }
         avatar={avatar}
-        border="0"
-        bg="transparent"
-        boxShadow="none"
-        color="black"
-        position="relative"
+        className="border-0 bg-transparent shadow-none text-black relative"
       >
         {children}
       </Testimonial>
@@ -101,17 +69,12 @@ export const Highlights: React.FC<SectionProps> = (props) => {
   return (
     <Section
       innerWidth="container.xl"
-      position="relative"
-      overflow="hidden"
+      className="relative overflow-hidden"
       {...rest}
     >
-      <Grid
-        templateColumns={{ base: 'repeat(1, 1fr)', lg: 'repeat(3, 1fr)' }}
-        gap={8}
-        position="relative"
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
         {children}
-      </Grid>
+      </div>
     </Section>
   )
 }

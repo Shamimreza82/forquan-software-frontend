@@ -1,16 +1,4 @@
-import {
-  Box,
-  HStack,
-  Heading,
-  Icon,
-  SimpleGrid,
-  StackProps,
-  Text,
-  VStack,
-} from '@chakra-ui/react'
 import { FiCheck } from 'react-icons/fi'
-
-import React from 'react'
 
 import {
   ButtonLink,
@@ -38,29 +26,19 @@ export const Pricing: React.FC<PricingProps> = (props) => {
   const { children, plans, title, description, ...rest } = props
 
   return (
-    <Section id="pricing" pos="relative" {...rest}>
-      <BackgroundGradient height="100%" />
-      <Box zIndex="2" pos="relative">
-        <SectionTitle title={title} description={description}></SectionTitle>
+    <Section id="pricing" className="relative" {...rest}>
+      <BackgroundGradient />
+      <div className="relative z-10">
+        <SectionTitle title={title} description={description} />
 
-        <SimpleGrid columns={[1, null, 3]} spacing={4}>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {plans?.map((plan) => (
             <PricingBox
               key={plan.id}
               title={plan.title}
               description={plan.description}
               price={plan.price}
-              sx={
-                plan.isRecommended
-                  ? {
-                      borderColor: 'primary.500',
-                      _dark: {
-                        borderColor: 'primary.500',
-                        bg: 'blackAlpha.300',
-                      },
-                    }
-                  : {}
-              }
+              className={plan.isRecommended ? 'border-primary-500' : ''}
             >
               <PricingFeatures>
                 {plan.features.map((feature, i) =>
@@ -76,10 +54,10 @@ export const Pricing: React.FC<PricingProps> = (props) => {
               </ButtonLink>
             </PricingBox>
           ))}
-        </SimpleGrid>
+        </div>
 
         {children}
-      </Box>
+      </div>
     </Section>
   )
 }
@@ -88,15 +66,9 @@ const PricingFeatures: React.FC<React.PropsWithChildren<{}>> = ({
   children,
 }) => {
   return (
-    <VStack
-      align="stretch"
-      justifyContent="stretch"
-      spacing="4"
-      mb="8"
-      flex="1"
-    >
+    <div className="flex flex-col items-stretch gap-4 mb-8 flex-1">
       {children}
-    </VStack>
+    </div>
   )
 }
 
@@ -106,51 +78,36 @@ export interface PricingFeatureProps {
 }
 
 const PricingFeature: React.FC<PricingFeatureProps> = (props) => {
-  const { title, iconColor = 'primary.500' } = props
+  const { title } = props
   return (
-    <HStack>
-      <Icon as={FiCheck} color={iconColor} />
-      <Text flex="1" fontSize="sm">
-        {title}
-      </Text>
-    </HStack>
+    <div className="flex items-center gap-2">
+      <FiCheck className="text-primary-500 flex-shrink-0" />
+      <span className="flex-1 text-sm">{title}</span>
+    </div>
   )
 }
 
-export interface PricingBoxProps extends Omit<StackProps, 'title'> {
+export interface PricingBoxProps {
   title: React.ReactNode
   description: React.ReactNode
   price: React.ReactNode
+  children?: React.ReactNode
+  className?: string
 }
 
 const PricingBox: React.FC<PricingBoxProps> = (props) => {
-  const { title, description, price, children, ...rest } = props
+  const { title, description, price, children, className, ...rest } = props
   return (
-    <VStack
-      zIndex="2"
-      bg="whiteAlpha.600"
-      borderRadius="md"
-      p="8"
-      flex="1 0"
-      alignItems="stretch"
-      border="1px solid"
-      borderColor="gray.400"
-      _dark={{
-        bg: 'blackAlpha.300',
-        borderColor: 'gray.800',
-      }}
+    <div
+      className={`z-10 bg-white/60 rounded-lg p-8 flex-1 flex flex-col items-stretch border border-gray-200 ${className || ''}`}
       {...rest}
     >
-      <Heading as="h3" size="md" fontWeight="bold" fontSize="lg" mb="2">
-        {title}
-      </Heading>
-      <Box color="muted">{description}</Box>
-      <Box fontSize="2xl" fontWeight="bold" py="4">
-        {price}
-      </Box>
-      <VStack align="stretch" justifyContent="stretch" spacing="4" flex="1">
+      <h3 className="font-heading font-bold text-lg mb-2">{title}</h3>
+      <div className="text-gray-500">{description}</div>
+      <div className="text-2xl font-bold py-4">{price}</div>
+      <div className="flex flex-col items-stretch gap-4 flex-1">
         {children}
-      </VStack>
-    </VStack>
+      </div>
+    </div>
   )
 }

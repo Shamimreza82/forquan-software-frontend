@@ -1,28 +1,29 @@
-import { forwardRef, Button, ButtonProps } from "@chakra-ui/react";
+import * as React from 'react'
+import Link from 'next/link'
 
-import Link from "next/link";
-
-export interface NavLinkProps extends ButtonProps {
-  isActive?: boolean;
-  href?: string;
-  id?: string;
+export interface NavLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> {
+  isActive?: boolean
+  href?: string
+  id?: string
 }
 
-export const NavLink = forwardRef<NavLinkProps, "a">((props, ref) => {
-  const { href, type, isActive, ...rest } = props;
+export const NavLink = React.forwardRef<HTMLAnchorElement, NavLinkProps>((props, ref) => {
+  const { href, type, isActive, children, className, ...rest } = props
 
   return (
-    <Button
-      as={Link}
-      href={href}
+    <Link
+      href={href || '#'}
       ref={ref}
-      variant="nav-link"
-      lineHeight="2rem"
-      isActive={isActive}
-      fontWeight="medium"
+      className={`inline-flex items-center font-medium leading-8 transition-colors duration-200 hover:text-primary-500 border-b-2 ${
+        isActive
+          ? 'text-primary-500 border-primary-500'
+          : 'text-gray-700 border-transparent'
+      } ${className || ''}`}
       {...rest}
-    />
-  );
-});
+    >
+      {children}
+    </Link>
+  )
+})
 
-NavLink.displayName = "NavLink";
+NavLink.displayName = 'NavLink'

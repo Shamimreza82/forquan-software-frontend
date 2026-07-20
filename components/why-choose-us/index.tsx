@@ -1,20 +1,10 @@
 'use client'
 
-import {
-    Box,
-    Container,
-    Grid,
-    Heading,
-    Icon,
-    Text,
-    VStack,
-    chakra,
-} from '@chakra-ui/react'
+import * as React from 'react'
 import { motion } from 'framer-motion'
 import { FiShield, FiTrendingUp, FiUsers, FiZap } from 'react-icons/fi'
 
-// ✅ Correct Chakra + Motion integration
-const MotionDiv = chakra(motion.div)
+const MotionDiv = motion.div as React.FC<any>
 
 const items = [
   {
@@ -43,7 +33,6 @@ const items = [
   },
 ]
 
-// Animation variants
 const containerVariants = {
   hidden: {},
   show: {
@@ -64,76 +53,56 @@ const itemVariants = {
 
 export const WhyChooseUs = () => {
   return (
-    <Box position="relative" py={28} overflow="hidden">
-      {/* Gradient Glow Background */}
-      <Box
-        position="absolute"
-        top="-120px"
-        left="50%"
-        transform="translateX(-50%)"
-        w="700px"
-        h="700px"
-        bgGradient="radial(primary.300, transparent 70%)"
-        filter="blur(120px)"
-        opacity={0.25}
-        zIndex={0}
+    <div className="relative py-28 overflow-hidden bg-gray-50">
+      <div
+        className="absolute top-[-120px] left-1/2 -translate-x-1/2 w-[700px] h-[700px]"
+        style={{
+          background: 'radial-gradient(circle, rgba(246,97,53,0.25) 0%, transparent 70%)',
+          filter: 'blur(120px)',
+          zIndex: 0,
+        }}
       />
 
-      <Container maxW="container.xl" position="relative" zIndex={1}>
-        {/* Section Heading */}
+      <div className="mx-auto w-full max-w-container-xl relative z-10 px-4">
         <MotionDiv
-          textAlign="center"
-          mb={20}
+          className="text-center mb-20"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7 } as any}
-                  viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
         >
-          <Heading size="2xl" mb={4}>
+          <h2 className="font-heading font-bold text-4xl md:text-5xl mb-4">
             Why Choose Forquan Software
-          </Heading>
-          <Text fontSize="lg" color="gray.500">
+          </h2>
+          <p className="text-lg text-gray-500">
             We build SaaS platforms designed for growth, reliability, and
             long-term success.
-          </Text>
+          </p>
         </MotionDiv>
 
-        {/* Cards Grid */}
         <MotionDiv
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          <Grid
-            templateColumns={{
-              base: '1fr',
-              md: '1fr 1fr',
-              lg: 'repeat(4, 1fr)',
-            }}
-            gap={10}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {items.map((item, index) => (
               <MotionDiv
                 key={index}
                 variants={itemVariants}
-                p={8}
-                rounded="2xl"
-                bg="white"
-                _dark={{ bg: 'gray.800' }}
-                shadow="lg"
-                whileHover={{ y: -10, scale: 1.03 }}
-transition={{ type: 'spring', stiffness: 200 } as any}              >
-                <VStack align="flex-start" spacing={5}>
-                  <Icon as={item.icon} boxSize={9} color="primary.500" />
-                  <Heading size="md">{item.title}</Heading>
-                  <Text color="gray.500">{item.description}</Text>
-                </VStack>
+                className="p-8 rounded-2xl bg-white shadow-lg hover:-translate-y-2.5 hover:scale-[1.03] transition-transform duration-300"
+              >
+                <div className="flex flex-col items-start gap-5">
+                  {React.createElement(item.icon, { className: 'w-9 h-9 text-primary-500' })}
+                  <h3 className="font-heading font-bold text-lg">{item.title}</h3>
+                  <p className="text-gray-500">{item.description}</p>
+                </div>
               </MotionDiv>
             ))}
-          </Grid>
+          </div>
         </MotionDiv>
-      </Container>
-    </Box>
+      </div>
+    </div>
   )
 }

@@ -1,57 +1,70 @@
-import { HStack, useDisclosure, useUpdateEffect } from '@chakra-ui/react'
-import { useScrollSpy } from 'hooks/use-scrollspy'
-import { usePathname, useRouter } from 'next/navigation'
+'use client'
 
+import { motion } from 'framer-motion'
+import { usePathname } from 'next/navigation'
 import * as React from 'react'
 
 import { MobileNavButton, MobileNavContent } from '#components/mobile-nav'
 import { NavLink } from '#components/nav-link'
+import { useDisclosure, useUpdateEffect } from '#components/ui'
 import siteConfig from '#data/config'
 
-import ThemeToggle from './theme-toggle'
+const MotionDiv = motion.div as React.FC<any>
+
+const navVariants = {
+  hidden: { opacity: 0, y: -20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 0.1 + i * 0.08,
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1],
+    },
+  }),
+}
 
 const Navigation: React.FC = () => {
+  const pathname = usePathname()
   const mobileNav = useDisclosure()
-  const router = useRouter()
-  const path = usePathname()
-  const activeId = useScrollSpy(
-    siteConfig.header.links
-      .filter(({ id }) => id)
-      .map(({ id }) => `[id="${id}"]`),
-    {
-      threshold: 0.75,
-    },
-  )
-
-  const mobileNavBtnRef = React.useRef<HTMLButtonElement>()
+  const mobileNavBtnRef = React.useRef<HTMLButtonElement>(null)
 
   useUpdateEffect(() => {
     mobileNavBtnRef.current?.focus()
   }, [mobileNav.isOpen])
 
   return (
-    <HStack spacing="2" flexShrink={0}>
-      {siteConfig.header.links.map(({ id, ...props }, i) => {
-        return (
-          <NavLink
-            display={['none', null, 'block']}
-            href={`/#${id}`}
-            key={i}
-            isActive={
-              !!(
-                (id && activeId === id)
-                // ||
-                // (href && !!path?.match(new RegExp(href)))
-              )
-            }
-            {...props}
+    <div className="flex items-center gap-8 flex-shrink-0">
+      {siteConfig.header.links.map((link: { label: string; href: string }, i) => (
+        <div key={i} className="hidden lg:block">
+          <MotionDiv
+            custom={i}
+            initial="hidden"
+            animate="visible"
+            variants={navVariants}
           >
-            {props.label}
-          </NavLink>
-        )
-      })}
+            <NavLink href={link.href} isActive={pathname === link.href}>
+              {link.label}
+            </NavLink>
+          </MotionDiv>
+        </div>
+      ))}
 
-      <ThemeToggle />
+      <div className="hidden lg:inline-flex">
+        <MotionDiv
+          custom={siteConfig.header.links.length}
+          initial="hidden"
+          animate="visible"
+          variants={navVariants}
+        >
+          <a
+            href="tel:01719317307"
+            className="inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium rounded-lg bg-primary-500 text-white hover:bg-primary-600 transition-colors"
+          >
+            Call Us
+          </a>
+        </MotionDiv>
+      </div>
 
       <MobileNavButton
         ref={mobileNavBtnRef}
@@ -60,7 +73,7 @@ const Navigation: React.FC = () => {
       />
 
       <MobileNavContent isOpen={mobileNav.isOpen} onClose={mobileNav.onClose} />
-    </HStack>
+    </div>
   )
 }
 
